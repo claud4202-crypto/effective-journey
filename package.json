@@ -1,0 +1,33 @@
+{
+  "name": "liquid-telegram",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aurora — Liquid Glass Telegram-style messenger and social platform (web + desktop + mobile)",
+  "workspaces": [
+    "client",
+    "server",
+    "desktop",
+    "mobile"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c blue,magenta \"npm:dev --workspace server\" \"npm:dev --workspace client\"",
+    "dev:server": "npm run dev --workspace server",
+    "dev:client": "npm run dev --workspace client",
+    "build": "npm run build --workspace client",
+    "build:server": "echo 'server is run via tsx — no compile step'",
+    "build:desktop:win": "npm run build && npm run build:win --workspace desktop",
+    "build:desktop:linux": "npm run build && npm run build:linux --workspace desktop",
+    "build:desktop:mac": "npm run build && npm run build:mac --workspace desktop",
+    "build:apk": "npm run build && npm run build:apk --workspace mobile",
+    "build:apk:release": "npm run build && npm run build:apk:release --workspace mobile",
+    "mobile:init": "npm run build && npm run init --workspace mobile",
+    "typecheck": "npm run typecheck --workspace server && npm run typecheck --workspace client",
+    "lint": "npm run lint --workspace client"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

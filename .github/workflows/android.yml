@@ -1,0 +1,42 @@
+name: Android build (.apk)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  apk:
+    name: Build Android .apk
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          cmdline-tools-version: 11076708
+      - name: Accept licenses & install required platforms
+        run: |
+          yes | sdkmanager --licenses > /dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" > /dev/null
+      - name: Install npm deps
+        run: npm install
+      - name: Build web bundle
+        run: npm run build
+      - name: Initialise Android project
+        run: npm run mobile:init
+      - name: Build debug APK
+        run: npm run build:apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurora-android-debug
+          path: mobile/release/*.apk
