@@ -1,0 +1,44 @@
+name: Desktop build (.exe)
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - 'v*'
+
+jobs:
+  windows:
+    name: Build Windows .exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run build
+      - run: npm run build:desktop:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurora-windows-x64
+          path: |
+            desktop/release/*.exe
+            desktop/release/*.exe.blockmap
+
+  linux-appimage:
+    name: Build Linux AppImage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+      - run: npm install
+      - run: npm run build
+      - run: npm run build:desktop:linux
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aurora-linux-x64
+          path: desktop/release/*.AppImage

@@ -1,0 +1,22 @@
+{
+  "name": "aurora-mobile",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aurora Liquid Glass — mobile wrapper (Capacitor / Android APK)",
+  "scripts": {
+    "init": "node scripts/init.cjs",
+    "sync": "cap sync android",
+    "open:android": "cap open android",
+    "build:apk": "node scripts/build-apk.cjs",
+    "build:apk:release": "node scripts/build-apk.cjs --release"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.1.2",
+    "@capacitor/cli": "^6.1.2",
+    "@capacitor/core": "^6.1.2",
+    "@capacitor/network": "^6.0.2",
+    "@capacitor/preferences": "^6.0.2",
+    "@capacitor/splash-screen": "^6.0.2",
+    "@capacitor/status-bar": "^6.0.2"
+  }
+}
